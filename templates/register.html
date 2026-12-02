@@ -1,0 +1,142 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Daftar Akun{% endblock %}
+{% block greeting %}Mulai atur jadwal &amp; target belajarmu!{% endblock %}
+{% block heading %}Buat akun Study Planner{% endblock %}
+
+{% block form_content %}
+<form id="register-form" action="{{ url_for('register', next=next_url) if next_url else url_for('register') }}" method="POST" novalidate class="space-y-3.5">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if next_url %}
+    <input type="hidden" name="next" value="{{ next_url }}">
+    {% endif %}
+
+    <!-- Nama -->
+    <div>
+        <label for="reg-nama" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Lengkap</label>
+        <input
+            id="reg-nama"
+            name="nama"
+            type="text"
+            value="{{ form_data.nama or '' }}"
+            autofocus
+            required
+            autocomplete="name"
+            placeholder="Contoh: Louiz Antony"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+        >
+        <p id="reg-nama-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Email -->
+    <div>
+        <label for="reg-email" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Email</label>
+        <input
+            id="reg-email"
+            name="email"
+            type="email"
+            value="{{ form_data.email or '' }}"
+            required
+            autocomplete="email"
+            placeholder="nama@email.com"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+        >
+        <p id="reg-email-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Nomor HP (Opsional) -->
+    <div>
+        <label for="reg-phone" class="block text-xs font-semibold text-slate-600 uppercase mb-1">
+            Nomor HP <span class="text-slate-400 font-normal normal-case">(Opsional)</span>
+        </label>
+        <input
+            id="reg-phone"
+            name="phone"
+            type="tel"
+            value="{{ form_data.phone or '' }}"
+            autocomplete="tel"
+            placeholder="081234567890"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+        >
+        <p id="reg-phone-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Password + Indikator Kekuatan -->
+    <div>
+        <label for="reg-password" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Password</label>
+        <div class="relative">
+            <input
+                id="reg-password"
+                name="password"
+                type="password"
+                required
+                autocomplete="new-password"
+                placeholder="Minimal 8 karakter (huruf & angka)"
+                class="w-full pl-3.5 pr-11 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            >
+            <button
+                type="button"
+                data-toggle-password="reg-password"
+                aria-label="Tampilkan password"
+                class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-600 transition"
+            >
+                <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Bar Kekuatan Password -->
+        <div id="password-strength-box" class="mt-2">
+            <div class="flex space-x-1.5">
+                <span data-strength-bar class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors duration-300"></span>
+                <span data-strength-bar class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors duration-300"></span>
+                <span data-strength-bar class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors duration-300"></span>
+                <span data-strength-bar class="h-1.5 flex-1 rounded-full bg-slate-200 transition-colors duration-300"></span>
+            </div>
+            <p id="password-strength-label" class="text-[11px] text-slate-400 mt-1">Minimal 8 karakter dengan kombinasi huruf &amp; angka</p>
+        </div>
+        <p id="reg-password-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Konfirmasi Password -->
+    <div>
+        <label for="reg-confirm" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Konfirmasi Password</label>
+        <div class="relative">
+            <input
+                id="reg-confirm"
+                name="confirm_password"
+                type="password"
+                required
+                autocomplete="new-password"
+                placeholder="Ketik ulang password"
+                class="w-full pl-3.5 pr-11 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            >
+            <button
+                type="button"
+                data-toggle-password="reg-confirm"
+                aria-label="Tampilkan konfirmasi password"
+                class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-600 transition"
+            >
+                <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p id="reg-confirm-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <button
+        id="register-submit-btn"
+        type="submit"
+        disabled
+        data-loading-text="Mendaftarkan akun..."
+        class="btn-ripple w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 bg-slate-200 text-slate-400 cursor-not-allowed transition-all duration-300 mt-2"
+    >
+        <span>Daftar Sekarang</span>
+    </button>
+</form>
+
+<p class="text-center text-sm text-slate-500 mt-5">
+    Sudah punya akun?
+    <a href="{{ url_for('login', next=next_url) if next_url else url_for('login') }}" class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+        Masuk
+    </a>
+</p>
+{% endblock %}

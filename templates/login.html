@@ -1,0 +1,91 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Masuk{% endblock %}
+{% block greeting %}Selamat datang di Study Planner!{% endblock %}
+{% block heading %}Masuk ke akun kamu{% endblock %}
+
+{% block form_content %}
+<form id="login-form" action="{{ url_for('login', next=next_url) if next_url else url_for('login') }}" method="POST" novalidate class="space-y-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if next_url %}
+    <input type="hidden" name="next" value="{{ next_url }}">
+    {% endif %}
+
+    <!-- Email atau Nomor HP -->
+    <div>
+        <label for="login-identifier" class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">
+            Email atau nomor HP
+        </label>
+        <input
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            value="{{ identifier or '' }}"
+            autofocus
+            required
+            autocomplete="username"
+            placeholder="nama@email.com atau 081234567890"
+            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition"
+        >
+        <p id="login-identifier-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Password -->
+    <div>
+        <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password" class="block text-xs font-semibold text-slate-600 uppercase">
+                Password
+            </label>
+            <a href="{{ url_for('forgot_password') }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+                Lupa password?
+            </a>
+        </div>
+        <div class="relative">
+            <input
+                id="login-password"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan password kamu"
+                class="w-full pl-3.5 pr-11 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition"
+            >
+            <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Tampilkan password"
+                class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-600 transition"
+            >
+                <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p id="login-password-error" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+    </div>
+
+    <!-- Ingat saya -->
+    <div class="flex items-center justify-between pt-0.5">
+        <label class="inline-flex items-center space-x-2 cursor-pointer select-none text-sm text-slate-600">
+            <input type="checkbox" name="remember" value="1" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+            <span>Ingat saya</span>
+        </label>
+    </div>
+
+    <!-- Tombol Masuk (nonaktif abu-abu hingga kedua field terisi) -->
+    <button
+        id="login-submit-btn"
+        type="submit"
+        disabled
+        data-loading-text="Sedang masuk..."
+        class="btn-ripple w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2 bg-slate-200 text-slate-400 cursor-not-allowed transition-all duration-300"
+    >
+        <span>Masuk</span>
+    </button>
+</form>
+
+<p class="text-center text-sm text-slate-500 mt-6">
+    Belum punya akun?
+    <a href="{{ url_for('register', next=next_url) if next_url else url_for('register') }}" class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+        Daftar
+    </a>
+</p>
+{% endblock %}

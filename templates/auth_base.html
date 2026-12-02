@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Masuk{% endblock %} - Study Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header Atas (Gaya MOKA POS dengan warna asli Study Planner) -->
+    <header class="bg-white/90 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="{{ url_for('index') if current_user.is_authenticated else url_for('login') }}" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 transition-transform duration-200 group-hover:scale-105">
+                    <i data-lucide="book-marked" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent block leading-tight">
+                        Study Planner
+                    </span>
+                    <span class="text-[11px] text-slate-400 hidden sm:block">Jadwal, Tugas & Target Belajar</span>
+                </div>
+            </a>
+
+            <nav class="flex items-center space-x-2 sm:space-x-3">
+                <a href="{{ url_for('help_page') }}" class="px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'help_page' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span>Bantuan</span>
+                </a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('index') }}" class="btn-ripple px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+                    Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn-ripple px-4 py-2 rounded-lg text-sm font-semibold transition {{ 'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700' if request.endpoint == 'login' else 'text-indigo-600 bg-indigo-50 hover:bg-indigo-100' }}">
+                    Masuk
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 flex items-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8 page-enter">
+        {% block auth_wrapper %}
+        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Kartu Form di Kiri / Tengah -->
+            <div class="lg:col-span-6 w-full max-w-lg mx-auto lg:mx-0">
+                <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-6 sm:p-9 auth-card-enter">
+                    <!-- Logo & Sapaan -->
+                    <div class="flex items-center space-x-2.5 mb-5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-sm shadow-indigo-200">
+                            <i data-lucide="book-marked" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-sm font-bold text-indigo-600 tracking-tight">Study Planner</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">{% block greeting %}Selamat datang di Study Planner!{% endblock %}</p>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight mt-1 mb-6">{% block heading %}Masuk ke akun kamu{% endblock %}</h1>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="space-y-2 mb-5">
+                                {% for category, message in messages %}
+                                    <div data-flash-alert class="p-3.5 rounded-xl border flex items-start justify-between gap-2 text-xs sm:text-sm {{ 'bg-emerald-50 text-emerald-800 border-emerald-200' if category == 'success' else 'bg-rose-50 text-rose-800 border-rose-200 shake-error' if category == 'error' else 'bg-amber-50 text-amber-800 border-amber-200' if category == 'warning' else 'bg-indigo-50 text-indigo-800 border-indigo-200' }}">
+                                        <div class="flex items-start space-x-2">
+                                            <i data-lucide="{{ 'check-circle-2' if category == 'success' else 'alert-circle' if category == 'error' else 'alert-triangle' if category == 'warning' else 'info' }}" class="w-4 h-4 mt-0.5 shrink-0"></i>
+                                            <span>{{ message }}</span>
+                                        </div>
+                                        <button type="button" onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100 shrink-0">
+                                            <i data-lucide="x" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+                    {% block form_content %}{% endblock %}
+                </div>
+            </div>
+
+            <!-- Panel Dekoratif Kanan: Preview Dashboard Mockup Tablet (Disembunyikan di HP) -->
+            <div class="hidden lg:block lg:col-span-6 relative select-none" aria-hidden="true">
+                <!-- Glow latar lembut -->
+                <div class="absolute -inset-6 bg-gradient-to-tr from-indigo-100/80 via-violet-100/50 to-slate-100 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative tablet-float">
+                    <!-- Bezel Tablet -->
+                    <div class="bg-slate-800 p-3.5 rounded-[28px] shadow-2xl border border-slate-700">
+                        <!-- Kamera Tablet -->
+                        <div class="flex justify-center mb-2">
+                            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                        </div>
+
+                        <!-- Layar Dashboard Preview (HTML/CSS murni) -->
+                        <div class="bg-slate-50 rounded-[18px] overflow-hidden border border-slate-200 p-4 space-y-3.5">
+                            <!-- Mini Navbar -->
+                            <div class="bg-white rounded-xl border border-slate-200 px-3 py-2 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white">
+                                        <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-indigo-600">Study Planner</span>
+                                </div>
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">Dashboard</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Jadwal</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Tugas</span>
+                                </div>
+                            </div>
+
+                            <!-- Mini Hero Banner -->
+                            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 rounded-xl p-3.5 text-white flex items-center justify-between">
+                                <div>
+                                    <span class="text-[9px] font-semibold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full">Fokus Hari Ini</span>
+                                    <p class="text-sm font-bold mt-1">Rencana Belajar Kamu</p>
+                                    <p class="text-[10px] text-indigo-100">Terorganisir, terpantau &amp; bebas lupa deadline</p>
+                                </div>
+                                <div class="bg-white/15 px-2.5 py-1.5 rounded-lg text-[10px] font-semibold border border-white/20">
+                                    + Tugas Baru
+                                </div>
+                            </div>
+
+                            <!-- Mini Grid Jadwal & Tugas -->
+                            <div class="grid grid-cols-12 gap-3">
+                                <!-- Jadwal -->
+                                <div class="col-span-7 bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-slate-800">Jadwal Belajar</span>
+                                        <span class="text-[9px] text-indigo-600 font-semibold">Hari Ini</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center space-x-2">
+                                        <span class="text-[9px] font-bold bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">08:00</span>
+                                        <div class="min-w-0">
+                                            <p class="text-[10px] font-bold text-slate-800 truncate">Matematika Dasar</p>
+                                            <p class="text-[9px] text-slate-400 truncate">Kalkulus &amp; Limit</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-slate-50 border border-slate-100 flex items-center space-x-2">
+                                        <span class="text-[9px] font-bold bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">13:30</span>
+                                        <div class="min-w-0">
+                                            <p class="text-[10px] font-bold text-slate-800 truncate">Pemrograman Python</p>
+                                            <p class="text-[9px] text-slate-400 truncate">Struktur Data &amp; Flask</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tugas -->
+                                <div class="col-span-5 bg-white rounded-xl border border-slate-200 p-3 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-slate-800">Tugas</span>
+                                        <span class="text-[9px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full">75%</span>
+                                    </div>
+                                    <div class="p-1.5 rounded-lg bg-slate-50 flex items-center space-x-1.5">
+                                        <span class="w-3.5 h-3.5 rounded bg-emerald-500 text-white flex items-center justify-center text-[8px]">&#10003;</span>
+                                        <span class="text-[9px] text-slate-400 line-through truncate">Resume Bab 4</span>
+                                    </div>
+                                    <div class="p-1.5 rounded-lg bg-white border border-slate-100 flex items-center justify-between">
+                                        <span class="text-[9px] font-semibold text-slate-700 truncate">Project Flask</span>
+                                        <span class="text-[8px] bg-rose-50 text-rose-600 px-1 rounded font-bold">Tinggi</span>
+                                    </div>
+                                    <div class="p-1.5 rounded-lg bg-white border border-slate-100 flex items-center justify-between">
+                                        <span class="text-[9px] font-semibold text-slate-700 truncate">Essay TOEFL</span>
+                                        <span class="text-[8px] bg-amber-50 text-amber-700 px-1 rounded font-bold">Besok</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mini Progress Mingguan -->
+                            <div class="bg-white rounded-xl border border-slate-200 p-3">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-bold text-slate-800">Progress Mingguan</span>
+                                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">6.5 Jam Total</span>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1.5 items-end h-10 mb-2">
+                                    <div class="bg-indigo-200 rounded-t h-5"></div>
+                                    <div class="bg-indigo-200 rounded-t h-7"></div>
+                                    <div class="bg-indigo-200 rounded-t h-4"></div>
+                                    <div class="bg-indigo-200 rounded-t h-8"></div>
+                                    <div class="bg-indigo-200 rounded-t h-6"></div>
+                                    <div class="bg-indigo-200 rounded-t h-5"></div>
+                                    <div class="bg-indigo-600 rounded-t h-10"></div>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-indigo-600 h-full rounded-full" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
+        <p>Study Planner &bull; Aplikasi Penyusun Jadwal, Tugas &amp; Target Belajar Harian &copy; 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

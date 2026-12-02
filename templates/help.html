@@ -1,0 +1,66 @@
+{% extends "auth_base.html" %}
+
+{% block title %}Bantuan & FAQ{% endblock %}
+
+{% block auth_wrapper %}
+<div class="max-w-3xl mx-auto w-full space-y-6 auth-card-enter">
+    <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/70 border border-slate-200/80 p-6 sm:p-9">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800">Pusat Bantuan Study Planner</h1>
+                    <p class="text-xs sm:text-sm text-slate-500">Panduan singkat cara daftar, masuk, dan memulihkan akun.</p>
+                </div>
+            </div>
+            <a href="{{ url_for('index') if current_user.is_authenticated else url_for('login') }}" class="btn-ripple px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl text-center">
+                {{ 'Kembali ke Dashboard' if current_user.is_authenticated else 'Masuk ke Akun' }}
+            </a>
+        </div>
+
+        <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 card-hover">
+                <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+                    <span>Bagaimana cara mendaftar akun baru?</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Klik <strong>Daftar</strong> di bawah formulir masuk. Isi nama lengkap, alamat email aktif, nomor HP (opsional jika ingin bisa login memakai nomor HP), dan password minimal 8 karakter yang mengandung huruf serta angka. Setiap akun memiliki ruang jadwal, tugas, target harian, dan progress belajar tersendiri yang terpisah dari pengguna lain.
+                </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 card-hover">
+                <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">2</span>
+                    <span>Bagaimana cara masuk (Login) &amp; fungsi "Ingat saya"?</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Kamu dapat masuk menggunakan <strong>email</strong> maupun <strong>nomor HP</strong> yang sudah didaftarkan. Centang <strong>Ingat saya</strong> jika memakai perangkat pribadi agar sesi login bertahan hingga 30 hari. Demi keamanan, jika terjadi 5 kali percobaan password salah berturut-turut, akun akan dikunci sementara selama 5 menit.
+                </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 card-hover">
+                <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">3</span>
+                    <span>Bagaimana jika saya lupa password?</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Klik tautan <strong>Lupa password?</strong> di halaman masuk lalu masukkan email akun kamu. Sistem akan membuat tautan reset sekali pakai yang berlaku selama 30 menit. Jika SMTP email belum diatur oleh admin server, halaman akan menampilkan tautan fallback agar reset tetap dapat dilakukan.
+                </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 card-hover">
+                <h2 class="font-bold text-slate-800 text-sm sm:text-base flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">4</span>
+                    <span>Apakah data saya aman dan terpisah dari kawan lain?</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Ya. Semua jadwal, daftar tugas, target harian, sesi belajar, serta riwayat aktivitas difilter ketat berdasarkan akun yang sedang masuk. Password juga disimpan dalam bentuk hash terenkripsi sehingga tidak pernah tersimpan sebagai teks biasa.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

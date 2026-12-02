@@ -1,0 +1,19 @@
+# Environment & Secrets
+.env
+*.env
+
+# Database SQLite (jangan push data user ke repo publik)
+*.db
+*.sqlite3
+
+# Python cache & virtual environment
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db

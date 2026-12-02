@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe & UI Blueprint - Study Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .wireframe-box {
+            border: 2px dashed #94a3b8;
+            background: #f8fafc;
+        }
+        .wireframe-element {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-700 p-4 md:p-8 font-sans">
+    <div class="max-w-6xl mx-auto space-y-10">
+        
+        <!-- Header Dokumen Wireframe -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">UI/UX Blueprint</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 mt-2">Study Planner - Low/Mid Fidelity Wireframe</h1>
+                <p class="text-sm text-slate-500 mt-1">Panduan struktur visual per halaman untuk diadaptasi ke Figma.</p>
+            </div>
+            <div class="flex items-center space-x-2 text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+                <span>4 Layar Utama (Dashboard, Jadwal, Tugas, Kalender)</span>
+            </div>
+        </div>
+
+        <!-- LAYAR 1: DASHBOARD -->
+        <section class="space-y-4">
+            <div class="flex items-center space-x-3">
+                <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Layar 1: Dashboard Utama (Home)</h2>
+                    <p class="text-xs text-slate-500">Menampilkan sambutan, alert deadline, 3 kartu matriks, jadwal hari ini, checklist target, dan rekap tugas.</p>
+                </div>
+            </div>
+
+            <div class="wireframe-box p-6 rounded-2xl space-y-5">
+                <!-- Top Navbar Mockup -->
+                <div class="wireframe-element p-3 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-slate-300 rounded-lg flex items-center justify-center text-xs font-bold">[Logo]</div>
+                        <span class="font-bold text-sm">Study Planner</span>
+                    </div>
+                    <div class="hidden sm:flex space-x-4 text-xs text-slate-400">
+                        <span class="text-slate-800 font-semibold">[Dashboard]</span>
+                        <span>[Jadwal Jam]</span>
+                        <span>[Tugas & Deadline]</span>
+                        <span>[Kalender]</span>
+                    </div>
+                    <div class="px-3 py-1.5 bg-slate-200 rounded-lg text-xs font-semibold">[+ Catat Sesi]</div>
+                </div>
+
+                <!-- Hero Banner -->
+                <div class="border-2 border-slate-400 bg-slate-200/60 p-6 rounded-xl flex justify-between items-center">
+                    <div class="space-y-2">
+                        <div class="h-4 w-32 bg-slate-300 rounded"></div>
+                        <div class="h-7 w-64 bg-slate-400 rounded"></div>
+                        <div class="h-4 w-48 bg-slate-300 rounded"></div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <div class="px-3 py-2 bg-slate-300 rounded text-xs">[Atur Jadwal]</div>
+                        <div class="px-3 py-2 bg-slate-800 text-white rounded text-xs">[+ Tugas Baru]</div>
+                    </div>
+                </div>
+
+                <!-- Alert Urgent Task -->
+                <div class="border-2 border-amber-300 bg-amber-50 p-4 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+                        <span class="text-xs font-bold text-amber-900">[Pengingat: Ada 2 Tugas Mendekati Deadline Hari Ini & Besok]</span>
+                    </div>
+                    <span class="text-xs underline text-amber-800">[Cek Semua]</span>
+                </div>
+
+                <!-- 3 Metric Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="wireframe-element p-4 rounded-xl space-y-3">
+                        <div class="flex justify-between text-xs text-slate-500">
+                            <span>Target Harian</span>
+                            <span>[Hari ini]</span>
+                        </div>
+                        <div class="h-6 w-20 bg-slate-300 rounded"></div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full"></div>
+                        <p class="text-[11px] text-slate-400">[2/3 target selesai]</p>
+                    </div>
+                    <div class="wireframe-element p-4 rounded-xl space-y-3">
+                        <div class="flex justify-between text-xs text-slate-500">
+                            <span>Status Tugas</span>
+                            <span>[Akumulasi]</span>
+                        </div>
+                        <div class="h-6 w-20 bg-slate-300 rounded"></div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full"></div>
+                        <p class="text-[11px] text-slate-400">[1 tugas belum selesai]</p>
+                    </div>
+                    <div class="wireframe-element p-4 rounded-xl space-y-3">
+                        <div class="flex justify-between text-xs text-slate-500">
+                            <span>Jam Belajar Mingguan</span>
+                            <span>[7 Hari]</span>
+                        </div>
+                        <div class="h-6 w-24 bg-slate-300 rounded"></div>
+                        <div class="flex space-x-1 items-end h-6 pt-1">
+                            <div class="flex-1 bg-slate-300 h-2 rounded"></div>
+                            <div class="flex-1 bg-slate-300 h-4 rounded"></div>
+                            <div class="flex-1 bg-slate-400 h-6 rounded"></div>
+                            <div class="flex-1 bg-slate-300 h-3 rounded"></div>
+                            <div class="flex-1 bg-slate-300 h-5 rounded"></div>
+                            <div class="flex-1 bg-slate-400 h-6 rounded"></div>
+                            <div class="flex-1 bg-slate-300 h-4 rounded"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400">[Rata-rata 1.8 jam/hari]</p>
+                    </div>
+                </div>
+
+                <!-- 2 Main Columns -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Left: Jadwal & Target Harian -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="wireframe-element p-4 rounded-xl space-y-3">
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span class="font-bold text-sm">[Jadwal Belajar Hari Ini]</span>
+                                <span class="text-xs text-slate-400">[Lihat Semua]</span>
+                            </div>
+                            <div class="p-3 border rounded-lg flex items-center space-x-3">
+                                <div class="px-2 py-1 bg-slate-200 rounded text-[11px] font-mono">08:00 - 10:00</div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-xs">Matematika Dasar</p>
+                                    <p class="text-[11px] text-slate-400">Kalkulus Bab 3</p>
+                                </div>
+                            </div>
+                            <div class="p-3 border rounded-lg flex items-center space-x-3">
+                                <div class="px-2 py-1 bg-slate-200 rounded text-[11px] font-mono">13:30 - 15:00</div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-xs">Pemrograman Python</p>
+                                    <p class="text-[11px] text-slate-400">Flask & Database SQLite</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-element p-4 rounded-xl space-y-3">
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span class="font-bold text-sm">[Target Belajar Harian]</span>
+                                <span class="text-xs font-semibold px-2 py-0.5 bg-slate-200 rounded">[+ Target]</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-xs border p-2 rounded">
+                                    <input type="checkbox" checked disabled>
+                                    <span class="line-through text-slate-400 flex-1">Membaca materi Python OOP</span>
+                                    <span class="text-[10px] text-slate-400">60 mnt</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-xs border p-2 rounded">
+                                    <input type="checkbox" disabled>
+                                    <span class="flex-1 font-medium">Menyelesaikan 10 soal kalkulus</span>
+                                    <span class="text-[10px] text-slate-400">90 mnt</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Tugas & Progress -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="wireframe-element p-4 rounded-xl space-y-3">
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span class="font-bold text-sm">[Tugas & Deadline]</span>
+                                <span class="text-xs font-semibold">[+ Tugas]</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="border p-2.5 rounded-lg flex items-center justify-between text-xs">
+                                    <div>
+                                        <p class="font-bold">Resume Bab 4 Limit</p>
+                                        <p class="text-[11px] text-rose-500 font-semibold">Deadline: Hari ini (Tinggi)</p>
+                                    </div>
+                                    <input type="checkbox" disabled>
+                                </div>
+                                <div class="border p-2.5 rounded-lg flex items-center justify-between text-xs">
+                                    <div>
+                                        <p class="font-bold">Tugas Mini Project Flask</p>
+                                        <p class="text-[11px] text-slate-500">Deadline: Besok (Sedang)</p>
+                                    </div>
+                                    <input type="checkbox" disabled>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wireframe-element p-4 rounded-xl space-y-3">
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span class="font-bold text-sm">[Progress Mingguan]</span>
+                                <span class="text-xs font-bold">Total: 4.8 Jam</span>
+                            </div>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-12 text-slate-400 font-mono">Sen</span>
+                                    <div class="flex-1 bg-slate-200 h-3 rounded"><div class="bg-slate-500 h-3 rounded" style="width: 70%"></div></div>
+                                    <span class="w-12 text-right">75 mnt</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-12 text-slate-400 font-mono">Sel</span>
+                                    <div class="flex-1 bg-slate-200 h-3 rounded"><div class="bg-slate-500 h-3 rounded" style="width: 50%"></div></div>
+                                    <span class="w-12 text-right">60 mnt</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYAR 2: JADWAL HARIAN & JAM -->
+        <section class="space-y-4">
+            <div class="flex items-center space-x-3">
+                <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-800">Layar 2: Jadwal Belajar (Senin - Minggu)</h2>
+                    <p class="text-xs text-slate-500">Struktur layout kolom per hari kalender dengan kartu sesi belajar.</p>
+                </div>
+            </div>
+
+            <div class="wireframe-box p-6 rounded-2xl space-y-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-base">Jadwal Belajar Rutin</h3>
+                        <p class="text-xs text-slate-500">Alokasi waktu belajar terstruktur per hari dan jam</p>
+                    </div>
+                    <div class="px-3 py-1.5 bg-slate-800 text-white rounded text-xs">[+ Tambah Jadwal Baru]</div>
+                </div>
+                <!-- 4 Columns Grid (Cards) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="wireframe-element rounded-xl p-3 space-y-3">
+                        <div class="flex justify-between items-center border-b pb-1.5">
+                            <span class="font-bold text-xs">Senin</span>
+                            <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded">2 Sesi</span>
+                        </div>
+                        <div class="bg-slate-50 border p-2.5 rounded-lg space-y-1 text-xs">
+                            <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">08:00 - 10:00</span>
+                            <p class="font-bold">Matematika Dasar</p>
+                            <p class="text-[11px] text-slate-500">Kalkulus & Limit</p>
+                        </div>
+                        <div class="bg-slate-50 border p-2.5 rounded-lg space-y-1 text-xs">
+                            <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">13:30 - 15:00</span>
+                            <p class="font-bold">Pemrograman Python</p>
+                            <p class="text-[11px] text-slate-500">Struktur Data</p>
+                        </div>
+                        <div class="border-t pt-2 text-center text-xs text-slate-400">[+ Tambah di Senin]</div>
+                    </div>
+                    <div class="wireframe-element rounded-xl p-3 space-y-3">
+                        <div class="flex justify-between items-center border-b pb-1.5">
+                            <span class="font-bold text-xs">Selasa</span>
+                            <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded">1 Sesi</span>
+                        </div>
+                        <div class="bg-slate-50 border p-2.5 rounded-lg space-y-1 text-xs">
+                            <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">09:00 - 11:00</span>
+                            <p class="font-bold">Bahasa Inggris</p>
+                            <p class="text-[11px] text-slate-500">TOEFL Reading</p>
+                        </div>
+                        <div class="border-t pt-2 text-center text-xs text-slate-400">[+ Tambah di Selasa]</div>
+                    </div>
+                    <div class="wireframe-element rounded-xl p-3 space-y-3">
+                        <div class="flex justify-between items-center border-b pb-1.5">
+                            <span class="font-bold text-xs">Rabu</span>
+                            <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded">1 Sesi</span>
+                        </div>
+                        <div class="bg-slate-50 border p-2.5 rounded-lg space-y-1 text-xs">
+                            <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">10:00 - 12:00</span>
+                            <p class="font-bold">Basis Data</p>
+                            <p class="text-[11px] text-slate-500">SQL & Normalisasi</p>
+                        </div>
+                        <div class="border-t pt-2 text-center text-xs text-slate-400">[+ Tambah di Rabu]</div>
+                    </div>
+                    <div class="wireframe-element rounded-xl p-3 space-y-3">
+                        <div class="flex justify-between items-center border-b pb-1.5">
+                            <span class="font-bold text-xs">Kamis</span>
+                            <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded">1 Sesi</span>
+                        </div>
+                        <div class="bg-slate-50 border p-2.5 rounded-lg space-y-1 text-xs">
+                            <span class="font-mono text-[10px] bg-slate-200 px-1 rounded">14:00 - 16:00</span>
+                            <p class="font-bold">Jaringan Komputer</p>
+                            <p class="text-[11px] text-slate-500">OSI & TCP/IP</p>
+                        </div>
+                        <div class="border-t pt-2 text-center text-xs text-slate-400">[+ Tambah di Kamis]</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYAR 3 & 4: TUGAS & KALENDER -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Layar 3: Daftar Tugas -->
+            <section class="space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">3</span>
+                    <h2 class="text-base font-bold text-slate-800">Layar 3: Daftar Tugas & Deadline</h2>
+                </div>
+                <div class="wireframe-box p-4 rounded-xl space-y-3">
+                    <div class="flex space-x-2 text-xs">
+                        <span class="bg-slate-800 text-white px-2 py-1 rounded">[Semua (3)]</span>
+                        <span class="bg-slate-200 px-2 py-1 rounded">[Belum Selesai (2)]</span>
+                        <span class="bg-slate-200 px-2 py-1 rounded">[Selesai (1)]</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="wireframe-element p-2.5 rounded-lg flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" disabled>
+                                <div>
+                                    <p class="font-bold">Resume Bab 4 Limit</p>
+                                    <span class="text-[10px] text-rose-500">Deadline: 2026-11-29 &bull; Prioritas: Tinggi</span>
+                                </div>
+                            </div>
+                            <span class="text-slate-300">[Hapus]</span>
+                        </div>
+                        <div class="wireframe-element p-2.5 rounded-lg flex items-center justify-between text-xs">
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" checked disabled>
+                                <div>
+                                    <p class="font-bold line-through text-slate-400">Mini Project Flask</p>
+                                    <span class="text-[10px] text-emerald-600">Selesai</span>
+                                </div>
+                            </div>
+                            <span class="text-slate-300">[Hapus]</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Layar 4: Kalender Sederhana -->
+            <section class="space-y-3">
+                <div class="flex items-center space-x-2">
+                    <span class="w-6 h-6 rounded bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">4</span>
+                    <h2 class="text-base font-bold text-slate-800">Layar 4: Kalender Sederhana</h2>
+                </div>
+                <div class="wireframe-box p-4 rounded-xl space-y-3">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold">&lt; November 2026 &gt;</span>
+                        <span class="bg-slate-200 px-2 py-0.5 rounded">[Hari Ini]</span>
+                    </div>
+                    <!-- Calendar 7 columns grid -->
+                    <div class="grid grid-cols-7 gap-1 text-[10px] text-center font-bold text-slate-400 mb-1">
+                        <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-[10px]">
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>24</span></div>
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>25</span></div>
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>26</span></div>
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>27</span></div>
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>28</span></div>
+                        <div class="h-10 border bg-indigo-50 border-indigo-400 p-1 rounded flex flex-col justify-between font-bold">
+                            <span>29</span>
+                            <span class="bg-rose-400 text-white text-[8px] rounded px-0.5">Deadline</span>
+                        </div>
+                        <div class="h-10 border bg-white p-1 rounded flex flex-col justify-between"><span>30</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
