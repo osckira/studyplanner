@@ -1,48 +1,50 @@
-# Study Planner Web App (Python & Flask)
+# Study Planner (Flask)
 
-Aplikasi web Study Planner berbasis Python dan SQLite untuk menyusun dan memantau rencana belajar, tugas, dan target harian.
+Aplikasi web Study Planner multi-user berbasis Flask dan SQLite untuk menyusun jadwal belajar, daftar tugas, target harian, kalender deadline, dan progress belajar mingguan.
 
 ## Fitur Utama
 
-1. **Jadwal Belajar Per Hari dan Jam**:
-   - Pengaturan jadwal rutin mingguan (Senin - Minggu) lengkap dengan jam mulai, jam selesai, mata kuliah/subjek, modul topik, dan catatan.
-2. **Daftar Tugas & Deadline**:
-   - Pencatatan tugas, mata kuliah, batas waktu (deadline), dan tingkat prioritas (Tinggi, Sedang, Rendah).
-3. **Status Selesai / Belum Selesai**:
-   - One-click toggle status untuk menandai tugas dan target harian yang sudah tuntas atau belum tuntas.
-4. **Pengingat & Kalender Sederhana**:
-   - Kalender bulanan yang menampilkan tanggal penting, deadline tugas (dengan indikator status), jadwal rutin per hari, serta banner alert otomatis untuk tugas yang mendekati deadline (hari ini / besok).
-5. **Progress Belajar Mingguan**:
-   - Pencatatan sesi belajar (jam/menit) dan visualisasi rekap grafik aktivitas belajar selama 7 hari terakhir beserta ringkasan subjek yang paling banyak dipelajari.
+- Sistem akun multi-user (daftar, login email/nomor HP, lupa & reset password, riwayat aktivitas, proteksi CSRF, dan pembatasan login gagal).
+- Jadwal belajar rutin per hari dan jam (Senin - Minggu).
+- Daftar tugas, deadline, prioritas, filter status, dan edit tugas.
+- Target belajar harian dengan checklist dan animasi progress.
+- Kalender bulanan sederhana dengan penanda deadline dan jadwal.
+- Pencatatan sesi belajar dan rekap progress 7 hari terakhir.
 
-## Struktur File
+## Struktur Folder
 
-```
+```text
 study planner/
-├── app.py                # Server web Flask & routing aplikasi
-├── database.py           # Inisialisasi & skema database SQLite (study_planner.db)
-├── requirements.txt      # Dependensi Python (Flask)
-├── README.md             # Panduan penggunaan
+├── app.py                 # Entrypoint & konfigurasi Flask
+├── config.py              # Pengaturan environment & SQLite
+├── models.py              # Model database SQLAlchemy
+├── database.py            # Inisialisasi & migrasi data lama
+├── utils.py               # Helper validasi, format tanggal & SMTP
+├── wsgi.py                # Entrypoint WSGI untuk PythonAnywhere
+├── requirements.txt       # Daftar library Python
+├── routes/
+│   ├── auth.py            # Route login, daftar, lupa/reset password, bantuan
+│   └── planner.py         # Route dashboard, jadwal, tugas, target, kalender, riwayat
+├── static/
+│   ├── css/animations.css
+│   └── js/
+│       ├── app.js
+│       └── auth.js
 └── templates/
-    ├── base.html         # Template layout utama & navbar (Tailwind CSS & Lucide Icons)
-    ├── index.html        # Dashboard utama (Progress mingguan, target harian, jadwal hari ini)
-    ├── schedules.html    # Halaman manajemen jadwal per hari dan jam
-    ├── tasks.html        # Halaman daftar tugas, deadline & filter status
-    └── calendar.html     # Kalender bulanan interaktif & penanda deadline
+    ├── partials/          # Komponen HTML bersama
+    └── ...                # Halaman aplikasi & autentikasi
 ```
 
-## Cara Menjalankan
+## Cara Menjalankan Lokal
 
-1. Buka terminal di folder project ini:
-   ```bash
-   cd "c:\Users\Louiz Antony\.vscode\study planner"
+1. Pasang dependensi:
+   ```powershell
+   py -m pip install -r requirements.txt
    ```
-
-2. Jalankan aplikasi web:
-   ```bash
+2. Jalankan aplikasi:
+   ```powershell
    py app.py
    ```
-   *(atau `python app.py`)*
+3. Buka `http://127.0.0.1:5000` di browser.
 
-3. Buka browser dan kunjungi:
-   [http://127.0.0.1:5000](http://127.0.0.1:5000)
+Untuk panduan deploy ke PythonAnywhere, lihat `PANDUAN_PUBLISH.md`.

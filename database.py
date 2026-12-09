@@ -1,6 +1,6 @@
 from datetime import datetime
 from sqlalchemy import inspect, text
-from models import db, utcnow_naive, User, Schedule, Task, DailyTarget, StudySession, ActivityLog
+from models import ActivityLog, DailyTarget, Schedule, StudySession, Task, User, db, utcnow_naive
 
 
 def _parse_dt(val):
@@ -16,34 +16,27 @@ def _parse_dt(val):
     return None
 
 
-def _ensure_legacy_schema_and_migrate():
-    """
-    Memeriksa tabel lama (study_schedules, tasks, daily_goals, study_logs)
-    dan memigrasikannya secara aman ke skema baru tanpa menghapus data yang ada.
-    """
+def migrate_legacy_data():
+    """Memindahkan data tabel versi lama ke skema baru tanpa menghapus data."""
     inspector = inspect(db.engine)
     existing_tables = set(inspector.get_table_names())
 
-    # 1. Jika tabel 'tasks' lama sudah ada tetapi belum punya kolom 'user_id', tambahkan kolomnya
+    # Tabel tasks lama belum punya user_id, tambahkan kolomnya dulu sebelum create_all
     if 'tasks' in existing_tables:
         task_cols = {col['name'] for col in inspector.get_columns('tasks')}
         if 'user_id' not in task_cols:
             with db.engine.begin() as conn:
                 conn.execute(text('ALTER TABLE tasks ADD COLUMN user_id INTEGER'))
 
-    # Pastikan semua tabel baru terbuat
     db.create_all()
 
-    # Refresh daftar tabel
     inspector = inspect(db.engine)
     existing_tables = set(inspector.get_table_names())
 
     first_user = User.query.order_by(User.id.asc()).first()
     owner_id = first_user.id if first_user else None
-
     tables_to_rename = []
 
-    # 2. Migrasi data tabel lama -> tabel baru jika tabel baru masih kosong
     if 'study_schedules' in existing_tables and Schedule.query.count() == 0:
         with db.engine.connect() as conn:
             rows = conn.execute(text(
@@ -96,6 +89,7 @@ def _ensure_legacy_schema_and_migrate():
     db.session.commit()
     db.session.close()
 
+    # Rename dilakukan setelah session commit agar SQLite tidak lock
     if tables_to_rename:
         with db.engine.begin() as conn:
             for old_name, new_name in tables_to_rename:
@@ -103,35 +97,32 @@ def _ensure_legacy_schema_and_migrate():
                     conn.execute(text(f'ALTER TABLE {old_name} RENAME TO {new_name}'))
 
 
-def claim_legacy_data_for_first_user(user):
-    """
-    Saat akun pertama terdaftar, seluruh data lama (user_id IS NULL)
-    otomatis dipindahkan menjadi milik akun pertama tersebut.
-    """
+def claim_legacy_data(user):
+    """Memindahkan data lama (user_id NULL) ke akun pertama yang mendaftar."""
     if User.query.count() != 1:
         return 0
 
-    migrated_count = 0
+    count = 0
     for model in (Schedule, Task, DailyTarget, StudySession):
         orphans = model.query.filter(model.user_id.is_(None)).all()
         for item in orphans:
             item.user_id = user.id
-            migrated_count += 1
+            count += 1
 
-    if migrated_count > 0:
+    if count > 0:
         db.session.add(ActivityLog(
             user_id=user.id,
             aksi='migrasi_data',
-            detail=f'{migrated_count} data jadwal, tugas, target, dan sesi belajar lama dimigrasikan ke akun ini.'
+            detail=f'{count} data jadwal, tugas, target, dan sesi belajar lama dipindahkan ke akun ini.',
         ))
         db.session.commit()
-    return migrated_count
+    return count
 
 
 def init_db(app=None):
-    """Inisialisasi database SQLAlchemy dan jalankan migrasi data lama."""
+    """Inisialisasi tabel database dan migrasi data lama."""
     if app is not None:
         with app.app_context():
-            _ensure_legacy_schema_and_migrate()
+            migrate_legacy_data()
     else:
-        _ensure_legacy_schema_and_migrate()
+        migrate_legacy_data()

@@ -1,38 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}Study Planner{% endblock %} - Aplikasi Perencana Belajar</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-    </style>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    {% include "partials/_head_assets.html" %}
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
     <!-- Toast Container -->
@@ -127,21 +97,7 @@
 
     <!-- Flash Messages -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div data-flash-alert class="p-4 mb-3 rounded-xl border flex items-center justify-between text-sm shadow-xs {{ 'bg-emerald-50 text-emerald-800 border-emerald-200' if category == 'success' else 'bg-rose-50 text-rose-800 border-rose-200' if category == 'error' else 'bg-amber-50 text-amber-800 border-amber-200' if category == 'warning' else 'bg-blue-50 text-blue-800 border-blue-200' }}">
-                        <div class="flex items-center space-x-2">
-                            <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-                            <span>{{ message }}</span>
-                        </div>
-                        <button type="button" onclick="this.parentElement.remove()" class="text-slate-400 hover:text-slate-600">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        {% include "partials/_flash.html" %}
     </div>
 
     <!-- Main Content -->
@@ -187,10 +143,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
-        <p>Study Planner &bull; Aplikasi Penyusun Jadwal, Tugas &amp; Target Belajar Harian &copy; 2026 &bull; <a href="{{ url_for('help_page') }}" class="text-indigo-600 hover:underline">Bantuan</a></p>
-    </footer>
+    {% include "partials/_footer.html" %}
 
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     <script>

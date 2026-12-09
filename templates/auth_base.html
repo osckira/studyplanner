@@ -1,36 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}Masuk{% endblock %} - Study Planner</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-    </style>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    {% include "partials/_head_assets.html" %}
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
     <!-- Toast Notification Container -->
@@ -88,23 +60,9 @@
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight mt-1 mb-6">{% block heading %}Masuk ke akun kamu{% endblock %}</h1>
 
                     <!-- Flash Messages -->
-                    {% with messages = get_flashed_messages(with_categories=true) %}
-                        {% if messages %}
-                            <div class="space-y-2 mb-5">
-                                {% for category, message in messages %}
-                                    <div data-flash-alert class="p-3.5 rounded-xl border flex items-start justify-between gap-2 text-xs sm:text-sm {{ 'bg-emerald-50 text-emerald-800 border-emerald-200' if category == 'success' else 'bg-rose-50 text-rose-800 border-rose-200 shake-error' if category == 'error' else 'bg-amber-50 text-amber-800 border-amber-200' if category == 'warning' else 'bg-indigo-50 text-indigo-800 border-indigo-200' }}">
-                                        <div class="flex items-start space-x-2">
-                                            <i data-lucide="{{ 'check-circle-2' if category == 'success' else 'alert-circle' if category == 'error' else 'alert-triangle' if category == 'warning' else 'info' }}" class="w-4 h-4 mt-0.5 shrink-0"></i>
-                                            <span>{{ message }}</span>
-                                        </div>
-                                        <button type="button" onclick="this.parentElement.remove()" class="opacity-60 hover:opacity-100 shrink-0">
-                                            <i data-lucide="x" class="w-4 h-4"></i>
-                                        </button>
-                                    </div>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    {% endwith %}
+                    <div class="mb-5">
+                        {% include "partials/_flash.html" %}
+                    </div>
 
                     {% block form_content %}{% endblock %}
                 </div>
@@ -224,10 +182,7 @@
         {% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
-        <p>Study Planner &bull; Aplikasi Penyusun Jadwal, Tugas &amp; Target Belajar Harian &copy; 2026</p>
-    </footer>
+    {% include "partials/_footer.html" %}
 
     <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     <script src="{{ url_for('static', filename='js/auth.js') }}"></script>

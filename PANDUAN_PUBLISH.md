@@ -8,20 +8,23 @@ Panduan ini ditulis langkah demi langkah agar pemula pun bisa meng-online-kan **
 
 ```text
 study planner/
-├── app.py                 # Aplikasi Flask utama, routing & autentikasi
+├── app.py                 # Entrypoint & konfigurasi aplikasi Flask
 ├── config.py              # Konfigurasi SECRET_KEY, SQLite, Cookie & SMTP
 ├── models.py              # Model database SQLAlchemy (users, tasks, schedules, dll.)
 ├── database.py            # Inisialisasi DB & migrasi otomatis data lama
-├── email_utils.py         # Pengirim email SMTP (plus mode fallback)
+├── utils.py               # Helper validasi, format tanggal & SMTP email
 ├── wsgi.py                # Entrypoint WSGI standar untuk PythonAnywhere
 ├── requirements.txt       # Daftar library Python yang wajib diinstall
 ├── .env.example           # Contoh file environment variable
+├── routes/
+│   ├── auth.py            # Route login, daftar, lupa/reset password, bantuan
+│   └── planner.py         # Route dashboard, jadwal, tugas, target, kalender, riwayat
 ├── static/
 │   ├── css/animations.css # Animasi halus UI
 │   └── js/
 │       ├── app.js         # Interaksi modal, toast, AJAX & animasi progress
 │       └── auth.js        # Validasi real-time form login/daftar/reset
-└── templates/             # Semua file HTML (termasuk login, register, bantuan, riwayat)
+└── templates/             # Semua file HTML (termasuk partials/, auth, dan halaman utama)
 ```
 
 ---
@@ -31,7 +34,7 @@ study planner/
 Pilih **salah satu** dari 3 cara berikut (Cara 1 paling mudah bagi pemula):
 
 ### Cara 1: Upload File/ZIP lewat Menu Files
-1. Di laptop, kompres file project menjadi file `.zip` (sertakan `app.py`, `config.py`, `models.py`, `database.py`, `email_utils.py`, `wsgi.py`, `requirements.txt`, folder `templates/`, dan folder `static/`).
+1. Di laptop, kompres file project menjadi file `.zip` (sertakan `app.py`, `config.py`, `models.py`, `database.py`, `utils.py`, `wsgi.py`, `requirements.txt`, folder `routes/`, folder `templates/`, dan folder `static/`).
    - **Penting:** Jika ingin membawa database lama dari laptop, sertakan `study_planner.db`. Namun jika di PythonAnywhere sudah ada `study_planner.db` yang dipakai online, **jangan timpa** file `.db` yang ada di server!
 2. Login ke PythonAnywhere $\rightarrow$ buka tab **Files** $\rightarrow$ masuk ke folder `/home/osckira/mysite` (sesuaikan dengan username Anda).
 3. Klik **Upload a file** dan upload file `.zip` tersebut.

@@ -1,6 +1,4 @@
-/* ==========================================================
-   Study Planner - Interaksi UI, Modal, Toast, Ripple & AJAX
-   ========================================================== */
+/* Interaksi UI, modal, toast, ripple, dan request AJAX */
 
 (function () {
     'use strict';
@@ -182,7 +180,7 @@
             if (stats.total_goals === 0) {
                 goalDescEl.textContent = 'Belum ada target hari ini.';
             } else if (stats.completed_goals === stats.total_goals) {
-                goalDescEl.textContent = 'Semua target harian tercapai! Mantap! 🎉';
+                goalDescEl.textContent = 'Semua target harian tercapai! Mantap!';
             } else {
                 goalDescEl.textContent = `Selesaikan sisa ${stats.total_goals - stats.completed_goals} target untuk hari ini.`;
             }

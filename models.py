@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
-from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash, generate_password_hash
 
 db = SQLAlchemy()
 
 
 def utcnow_naive():
-    """Mengembalikan waktu UTC naive agar konsisten disimpan di SQLite."""
+    """Mengembalikan waktu UTC tanpa tzinfo agar konsisten di SQLite."""
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
@@ -56,7 +56,7 @@ class Task(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
     title = db.Column(db.String(200), nullable=False)
     subject = db.Column(db.String(120), nullable=True)
-    deadline = db.Column(db.String(10), nullable=False)  # Format YYYY-MM-DD
+    deadline = db.Column(db.String(10), nullable=False)
     priority = db.Column(db.String(20), default='Sedang', nullable=False)
     status = db.Column(db.String(20), default='Belum Selesai', nullable=False)
     completed_at = db.Column(db.DateTime, nullable=True)
@@ -67,7 +67,7 @@ class DailyTarget(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
-    goal_date = db.Column(db.String(10), nullable=False)  # Format YYYY-MM-DD
+    goal_date = db.Column(db.String(10), nullable=False)
     title = db.Column(db.String(200), nullable=False)
     target_minutes = db.Column(db.Integer, default=60, nullable=False)
     status = db.Column(db.String(20), default='Belum Selesai', nullable=False)
@@ -79,7 +79,7 @@ class StudySession(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
-    log_date = db.Column(db.String(10), nullable=False)  # Format YYYY-MM-DD
+    log_date = db.Column(db.String(10), nullable=False)
     subject = db.Column(db.String(120), nullable=False)
     duration_minutes = db.Column(db.Integer, nullable=False)
     notes = db.Column(db.Text, nullable=True)

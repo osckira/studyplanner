@@ -1,6 +1,4 @@
-/* ==========================================================
-   Study Planner - Validasi Real-Time Halaman Autentikasi
-   ========================================================== */
+/* Validasi form login, daftar, dan reset password */
 
 (function () {
     'use strict';

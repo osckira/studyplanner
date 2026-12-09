@@ -2,9 +2,12 @@
 .env
 *.env
 
-# Database SQLite (jangan push data user ke repo publik)
+# Database SQLite
 *.db
 *.sqlite3
+
+# Backup lokal
+backup_sebelum_cleanup/
 
 # Python cache & virtual environment
 __pycache__/
