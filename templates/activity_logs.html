@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Riwayat Aktivitas{% endblock %}
+{% block title %}Riwayat{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Riwayat Aktivitas Akun</h1>
+            <h1 class="text-2xl font-bold text-slate-800">Riwayat Aktivitas</h1>
             <p class="text-sm text-slate-500">Catatan aktivitas masuk, pengelolaan jadwal, tugas, target harian, dan sesi belajar milikmu.</p>
         </div>
         <a href="{{ url_for('index') }}" class="btn-ripple btn-ripple-subtle px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl shadow-xs inline-flex items-center space-x-1.5 self-start sm:self-auto">

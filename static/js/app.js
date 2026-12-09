@@ -341,7 +341,7 @@
         }
     });
 
-    // Flash message auto-dismiss lembut setelah 6 detik
+    // Flash message auto-dismiss lembut setelah 6 detik + sticky navbar shadow + hamburger menu
     document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-flash-alert]').forEach((el) => {
             setTimeout(() => {
@@ -350,5 +350,26 @@
                 setTimeout(() => el.remove(), 350);
             }, 6000);
         });
+
+        const navbar = document.getElementById('site-navbar');
+        if (navbar) {
+            const syncScrollShadow = () => {
+                navbar.classList.toggle('is-scrolled', window.scrollY > 4);
+            };
+            syncScrollShadow();
+            window.addEventListener('scroll', syncScrollShadow, { passive: true });
+        }
+
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const menuPanel = document.getElementById('mobile-menu-panel');
+        if (menuBtn && menuPanel) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = !menuPanel.classList.contains('hidden');
+                menuPanel.classList.toggle('hidden', isOpen);
+                menuBtn.setAttribute('aria-expanded', String(!isOpen));
+                menuBtn.innerHTML = `<i data-lucide="${isOpen ? 'menu' : 'x'}" class="w-5 h-5"></i>`;
+                if (window.lucide) window.lucide.createIcons();
+            });
+        }
     });
 })();

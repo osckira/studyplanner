@@ -1,96 +1,129 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <title>{% block title %}Study Planner{% endblock %} - Aplikasi Perencana Belajar</title>
+    <title>{% block title %}Dashboard{% endblock %} - Study Planner</title>
     {% include "partials/_head_assets.html" %}
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
     <!-- Toast Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    {% set is_dashboard = request.endpoint == 'index' or request.path.startswith('/goals') or request.path.startswith('/logs') %}
+    {% set is_schedules = request.endpoint in ('schedules', 'add_schedule', 'delete_schedule') or request.path.startswith('/schedules') %}
+    {% set is_tasks = request.endpoint in ('tasks', 'add_task', 'edit_task', 'toggle_task', 'delete_task') or request.path.startswith('/tasks') %}
+    {% set is_calendar = request.endpoint == 'view_calendar' or request.path.startswith('/calendar') %}
+    {% set is_activity = request.endpoint == 'activity_logs' or request.path.startswith('/activity-logs') %}
+
     <!-- Navbar Header -->
-    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center gap-2">
-                <div class="flex items-center space-x-3 shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-                        <i data-lucide="book-marked" class="w-6 h-6"></i>
+    <nav id="site-navbar" class="site-navbar bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-[72px] items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-200 shrink-0">
+                        <i data-lucide="book-marked" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <div>
-                        <a href="{{ url_for('index') }}" class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                    <div class="min-w-0">
+                        <a href="{{ url_for('index') }}" class="text-base sm:text-xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent whitespace-nowrap block leading-tight">
                             Study Planner
                         </a>
-                        <p class="text-xs text-slate-400">Jadwal, Tugas &amp; Target Belajar</p>
+                        <p class="hidden xl:block text-[11px] text-slate-400 truncate max-w-[180px] leading-tight">Jadwal, Tugas &amp; Target Belajar</p>
                     </div>
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden lg:flex space-x-1.5">
-                    <a href="{{ url_for('index') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'index' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <div class="hidden lg:flex items-center gap-1 shrink-0">
+                    <a href="{{ url_for('index') }}" class="nav-link {{ 'active' if is_dashboard else '' }}" {% if is_dashboard %}aria-current="page"{% endif %}>
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="{{ url_for('schedules') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'schedules' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <i data-lucide="clock" class="w-4 h-4"></i>
-                        <span>Jadwal Harian &amp; Jam</span>
+                    <a href="{{ url_for('schedules') }}" class="nav-link {{ 'active' if is_schedules else '' }}" {% if is_schedules %}aria-current="page"{% endif %}>
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <span>Jadwal</span>
                     </a>
-                    <a href="{{ url_for('tasks') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'tasks' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <i data-lucide="check-square" class="w-4 h-4"></i>
-                        <span>Tugas &amp; Deadline</span>
+                    <a href="{{ url_for('tasks') }}" class="nav-link {{ 'active' if is_tasks else '' }}" {% if is_tasks %}aria-current="page"{% endif %}>
+                        <i data-lucide="check-square" class="w-5 h-5"></i>
+                        <span>Tugas</span>
                     </a>
-                    <a href="{{ url_for('view_calendar') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'view_calendar' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <i data-lucide="calendar" class="w-4 h-4"></i>
-                        <span>Kalender &amp; Pengingat</span>
+                    <a href="{{ url_for('view_calendar') }}" class="nav-link {{ 'active' if is_calendar else '' }}" {% if is_calendar %}aria-current="page"{% endif %}>
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                        <span>Kalender</span>
                     </a>
-                    <a href="{{ url_for('activity_logs') }}" class="px-3 py-2 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 {{ 'bg-indigo-50 text-indigo-700' if request.endpoint == 'activity_logs' else 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <i data-lucide="history" class="w-4 h-4"></i>
+                    <a href="{{ url_for('activity_logs') }}" class="nav-link {{ 'active' if is_activity else '' }}" {% if is_activity %}aria-current="page"{% endif %}>
+                        <i data-lucide="history" class="w-5 h-5"></i>
                         <span>Riwayat</span>
                     </a>
                 </div>
 
                 <!-- Quick Action Buttons + User & Logout -->
-                <div class="flex items-center space-x-2">
-                    <button type="button" onclick="openModal('modal-quick-log')" class="btn-ripple bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium py-2 px-3 sm:px-3.5 rounded-lg shadow-sm transition flex items-center space-x-1.5">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Catat Sesi</span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="openModal('modal-quick-log')" class="btn-ripple bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium py-2 px-2.5 sm:px-3.5 rounded-lg shadow-sm transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                        <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
+                        <span class="whitespace-nowrap">Catat Sesi</span>
                     </button>
 
                     {% if current_user.is_authenticated %}
-                    <div class="hidden sm:flex items-center space-x-2 pl-2 border-l border-slate-200">
-                        <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 max-w-[140px]" title="{{ current_user.email }}">
+                    <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-slate-200 shrink-0">
+                        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 max-w-[116px]" title="{{ current_user.email }}">
                             <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold shrink-0">
                                 {{ current_user.nama[0]|upper }}
                             </span>
                             <span class="truncate">{{ current_user.nama }}</span>
                         </div>
-                        <form action="{{ url_for('logout') }}" method="POST">
+                        <form action="{{ url_for('logout') }}" method="POST" class="shrink-0">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="submit" data-loading-text="..." class="btn-ripple btn-ripple-subtle px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition flex items-center space-x-1" title="Keluar dari akun">
-                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <button type="submit" data-loading-text="..." class="btn-ripple btn-ripple-subtle px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Keluar dari akun">
+                                <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
                                 <span>Logout</span>
                             </button>
                         </form>
                     </div>
                     {% endif %}
+
+                    <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 border border-slate-200 transition shrink-0">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Navigation Menu -->
-        <div class="lg:hidden flex items-center justify-between overflow-x-auto px-4 py-2 space-x-1 border-t border-slate-100 bg-slate-50 text-xs">
-            <div class="flex items-center space-x-1">
-                <a href="{{ url_for('index') }}" class="px-2.5 py-1.5 rounded font-medium whitespace-nowrap {{ 'bg-indigo-600 text-white' if request.endpoint == 'index' else 'text-slate-600' }}">Dashboard</a>
-                <a href="{{ url_for('schedules') }}" class="px-2.5 py-1.5 rounded font-medium whitespace-nowrap {{ 'bg-indigo-600 text-white' if request.endpoint == 'schedules' else 'text-slate-600' }}">Jadwal Jam</a>
-                <a href="{{ url_for('tasks') }}" class="px-2.5 py-1.5 rounded font-medium whitespace-nowrap {{ 'bg-indigo-600 text-white' if request.endpoint == 'tasks' else 'text-slate-600' }}">Tugas</a>
-                <a href="{{ url_for('view_calendar') }}" class="px-2.5 py-1.5 rounded font-medium whitespace-nowrap {{ 'bg-indigo-600 text-white' if request.endpoint == 'view_calendar' else 'text-slate-600' }}">Kalender</a>
-                <a href="{{ url_for('activity_logs') }}" class="px-2.5 py-1.5 rounded font-medium whitespace-nowrap {{ 'bg-indigo-600 text-white' if request.endpoint == 'activity_logs' else 'text-slate-600' }}">Riwayat</a>
-            </div>
+
+        <!-- Dropdown Menu Mobile/Tablet (< 1024px) -->
+        <div id="mobile-menu-panel" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-sm">
+            <a href="{{ url_for('index') }}" class="mobile-nav-link {{ 'active' if is_dashboard else '' }}" {% if is_dashboard %}aria-current="page"{% endif %}>
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('schedules') }}" class="mobile-nav-link {{ 'active' if is_schedules else '' }}" {% if is_schedules %}aria-current="page"{% endif %}>
+                <i data-lucide="clock" class="w-5 h-5"></i>
+                <span>Jadwal</span>
+            </a>
+            <a href="{{ url_for('tasks') }}" class="mobile-nav-link {{ 'active' if is_tasks else '' }}" {% if is_tasks %}aria-current="page"{% endif %}>
+                <i data-lucide="check-square" class="w-5 h-5"></i>
+                <span>Tugas</span>
+            </a>
+            <a href="{{ url_for('view_calendar') }}" class="mobile-nav-link {{ 'active' if is_calendar else '' }}" {% if is_calendar %}aria-current="page"{% endif %}>
+                <i data-lucide="calendar" class="w-5 h-5"></i>
+                <span>Kalender</span>
+            </a>
+            <a href="{{ url_for('activity_logs') }}" class="mobile-nav-link {{ 'active' if is_activity else '' }}" {% if is_activity %}aria-current="page"{% endif %}>
+                <i data-lucide="history" class="w-5 h-5"></i>
+                <span>Riwayat</span>
+            </a>
             {% if current_user.is_authenticated %}
-            <form action="{{ url_for('logout') }}" method="POST" class="sm:hidden shrink-0">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button type="submit" class="px-2.5 py-1.5 rounded font-semibold text-rose-600 hover:bg-rose-50 whitespace-nowrap">
-                    Logout ({{ current_user.nama.split()[0] }})
-                </button>
-            </form>
+            <div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-700 min-w-0">
+                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[11px] font-bold shrink-0">
+                        {{ current_user.nama[0]|upper }}
+                    </span>
+                    <span class="truncate">{{ current_user.nama }}</span>
+                </div>
+                <form action="{{ url_for('logout') }}" method="POST" class="shrink-0">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition flex items-center gap-1 whitespace-nowrap shrink-0">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
             {% endif %}
         </div>
     </nav>
